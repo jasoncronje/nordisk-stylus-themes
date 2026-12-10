@@ -1,0 +1,61 @@
+[
+  {
+    "enabled": true,
+    "name": "YouTube Nordisk",
+    "description": "Scandinavian theme for YouTube: one fjord-blue accent instead of YouTube blue, neutral suggestion chips, no capitals on channel tabs. Optionally hides Shorts, the Explore and More from YouTube menus, the menu footer and voice search.",
+    "sourceCode": "/* ==UserStyle==\n@name        YouTube Nordisk\n@namespace   nordisk\n@version     1.0.0\n@description Scandinavian theme for YouTube: one fjord-blue accent instead of YouTube blue, neutral suggestion chips, no capitals on channel tabs. Optionally hides Shorts, the Explore and More from YouTube menus, the menu footer and voice search.\n@license     BSD-2-Clause\n@preprocessor uso\n@advanced color accent-day \"Accent colour (day)\" #4a6b82\n@advanced color accent-night \"Accent colour (night)\" #8fb3cc\n@advanced dropdown simplify \"Simplified layout\" {\n  on \"On: hide Shorts, Explore, More from YouTube, menu footer and voice search\" <<<EOT\n  ytd-browse ytd-rich-section-renderer,\n  ytd-reel-shelf-renderer,\n  grid-shelf-view-model,\n  ytd-guide-entry-renderer:has(a[title=\"Shorts\"]),\n  ytd-mini-guide-entry-renderer:has(a[title=\"Shorts\"]),\n  ytd-guide-section-renderer:has(a[href=\"/feed/storefront\"]),\n  ytd-guide-section-renderer:has(a[href*=\"youtubekids.com\"]),\n  ytd-guide-renderer #footer,\n  #voice-search-button {\n    display: none !important;\n  }\n  EOT;\n  off \"Off\" <<<EOT\n  EOT;\n}\n==/UserStyle== */\n\n/*\n  YouTube's own neutrals are already true greys (#0f0f0f, #f1f1f1, #aaa),\n  so they stay. The red logo, red progress bar and live badges are\n  YouTube's identity and state colours, so they stay too.\n  Tokens are declared on html, [light] and [dark]; nested [dark] areas\n  (player overlays) redeclare them, so the overrides target all three.\n*/\n\n@-moz-document domain(\"youtube.com\") {\n  html,\n  [light] {\n    --nd-accent: /*[[accent-day]]*/;\n    --nd-suggest: #f2f2f2;\n    --nd-suggest-hover: #e5e5e5;\n  }\n  html[dark],\n  [dark] {\n    --nd-accent: /*[[accent-night]]*/;\n    --nd-suggest: #272727;\n    --nd-suggest-hover: #3d3d3d;\n  }\n  html,\n  [light],\n  html[dark],\n  [dark] {\n    --yt-sys-color-baseline--call-to-action: var(--nd-accent) !important;\n    --yt-sys-color-baseline--call-to-action-hover: color-mix(in srgb, var(--nd-accent) 85%, #fff) !important;\n    --yt-sys-color-baseline--suggested-action: var(--nd-suggest) !important;\n    --yt-sys-color-baseline--suggested-action-hover: var(--nd-suggest-hover) !important;\n    --ytd-tab-system-text-transform: none !important;\n  }\n\n  /*[[simplify]]*/\n}\n",
+    "usercssData": {
+      "name": "YouTube Nordisk",
+      "namespace": "nordisk",
+      "version": "1.0.0",
+      "description": "Scandinavian theme for YouTube: one fjord-blue accent instead of YouTube blue, neutral suggestion chips, no capitals on channel tabs. Optionally hides Shorts, the Explore and More from YouTube menus, the menu footer and voice search.",
+      "license": "BSD-2-Clause",
+      "preprocessor": "uso",
+      "vars": {
+        "accent-day": {
+          "type": "color",
+          "label": "Accent colour (day)",
+          "name": "accent-day",
+          "value": null,
+          "default": "#4a6b82",
+          "options": null
+        },
+        "accent-night": {
+          "type": "color",
+          "label": "Accent colour (night)",
+          "name": "accent-night",
+          "value": null,
+          "default": "#8fb3cc",
+          "options": null
+        },
+        "simplify": {
+          "type": "select",
+          "label": "Simplified layout",
+          "name": "simplify",
+          "value": null,
+          "default": "on",
+          "options": [
+            {
+              "name": "on",
+              "label": "On: hide Shorts, Explore, More from YouTube, menu footer and voice search",
+              "value": "ytd-browse ytd-rich-section-renderer,\n  ytd-reel-shelf-renderer,\n  grid-shelf-view-model,\n  ytd-guide-entry-renderer:has(a[title=\"Shorts\"]),\n  ytd-mini-guide-entry-renderer:has(a[title=\"Shorts\"]),\n  ytd-guide-section-renderer:has(a[href=\"/feed/storefront\"]),\n  ytd-guide-section-renderer:has(a[href*=\"youtubekids.com\"]),\n  ytd-guide-renderer #footer,\n  #voice-search-button {\n    display: none !important;\n  }"
+            },
+            {
+              "name": "off",
+              "label": "Off",
+              "value": ""
+            }
+          ]
+        }
+      }
+    },
+    "sections": [
+      {
+        "code": "  html,\n  [light] {\n    --nd-accent: #4a6b82;\n    --nd-suggest: #f2f2f2;\n    --nd-suggest-hover: #e5e5e5;\n  }\n  html[dark],\n  [dark] {\n    --nd-accent: #8fb3cc;\n    --nd-suggest: #272727;\n    --nd-suggest-hover: #3d3d3d;\n  }\n  html,\n  [light],\n  html[dark],\n  [dark] {\n    --yt-sys-color-baseline--call-to-action: var(--nd-accent) !important;\n    --yt-sys-color-baseline--call-to-action-hover: color-mix(in srgb, var(--nd-accent) 85%, #fff) !important;\n    --yt-sys-color-baseline--suggested-action: var(--nd-suggest) !important;\n    --yt-sys-color-baseline--suggested-action-hover: var(--nd-suggest-hover) !important;\n    --ytd-tab-system-text-transform: none !important;\n  }\n\n  ytd-browse ytd-rich-section-renderer,\n  ytd-reel-shelf-renderer,\n  grid-shelf-view-model,\n  ytd-guide-entry-renderer:has(a[title=\"Shorts\"]),\n  ytd-mini-guide-entry-renderer:has(a[title=\"Shorts\"]),\n  ytd-guide-section-renderer:has(a[href=\"/feed/storefront\"]),\n  ytd-guide-section-renderer:has(a[href*=\"youtubekids.com\"]),\n  ytd-guide-renderer #footer,\n  #voice-search-button {\n    display: none !important;\n  }",
+        "domains": [
+          "youtube.com"
+        ]
+      }
+    ]
+  }
+]

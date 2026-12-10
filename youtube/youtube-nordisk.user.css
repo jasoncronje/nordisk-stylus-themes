@@ -1,0 +1,62 @@
+/* ==UserStyle==
+@name        YouTube Nordisk
+@namespace   nordisk
+@version     1.0.0
+@description Scandinavian theme for YouTube: one fjord-blue accent instead of YouTube blue, neutral suggestion chips, no capitals on channel tabs. Optionally hides Shorts, the Explore and More from YouTube menus, the menu footer and voice search.
+@license     BSD-2-Clause
+@preprocessor uso
+@advanced color accent-day "Accent colour (day)" #4a6b82
+@advanced color accent-night "Accent colour (night)" #8fb3cc
+@advanced dropdown simplify "Simplified layout" {
+  on "On: hide Shorts, Explore, More from YouTube, menu footer and voice search" <<<EOT
+  ytd-browse ytd-rich-section-renderer,
+  ytd-reel-shelf-renderer,
+  grid-shelf-view-model,
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-guide-section-renderer:has(a[href="/feed/storefront"]),
+  ytd-guide-section-renderer:has(a[href*="youtubekids.com"]),
+  ytd-guide-renderer #footer,
+  #voice-search-button {
+    display: none !important;
+  }
+  EOT;
+  off "Off" <<<EOT
+  EOT;
+}
+==/UserStyle== */
+
+/*
+  YouTube's own neutrals are already true greys (#0f0f0f, #f1f1f1, #aaa),
+  so they stay. The red logo, red progress bar and live badges are
+  YouTube's identity and state colours, so they stay too.
+  Tokens are declared on html, [light] and [dark]; nested [dark] areas
+  (player overlays) redeclare them, so the overrides target all three.
+*/
+
+@-moz-document domain("youtube.com") {
+  html,
+  [light] {
+    --nd-accent: /*[[accent-day]]*/;
+    --nd-suggest: #f2f2f2;
+    --nd-suggest-hover: #e5e5e5;
+  }
+  html[dark],
+  [dark] {
+    --nd-accent: /*[[accent-night]]*/;
+    --nd-suggest: #272727;
+    --nd-suggest-hover: #3d3d3d;
+  }
+  html,
+  [light],
+  html[dark],
+  [dark] {
+    --yt-sys-color-baseline--call-to-action: var(--nd-accent) !important;
+    --yt-sys-color-baseline--call-to-action-hover: color-mix(in srgb, var(--nd-accent) 85%, #fff) !important;
+    --yt-sys-color-baseline--suggested-action: var(--nd-suggest) !important;
+    --yt-sys-color-baseline--suggested-action-hover: var(--nd-suggest-hover) !important;
+    --ytd-tab-system-text-transform: none !important;
+  }
+
+  /*[[simplify]]*/
+}

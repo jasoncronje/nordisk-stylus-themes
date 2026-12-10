@@ -1,0 +1,251 @@
+/* ==UserStyle==
+@name        Reddit Nordisk
+@namespace   nordisk
+@version     1.0.0
+@description Scandinavian theme for Reddit: true neutral greys instead of Reddit's blue-grey, one fjord-blue accent for links, sentence-case menu headings. Optionally hides games, resources, related posts and promoted posts.
+@license     BSD-2-Clause
+@preprocessor uso
+@advanced color accent-day "Accent colour (day)" #4a6b82
+@advanced color accent-night "Accent colour (night)" #8fb3cc
+@advanced dropdown simplify "Simplified layout" {
+  on "On: hide games, resources, related posts and promoted posts" <<<EOT
+  #left-sidebar faceplate-expandable-section-helper:has(> details > summary[aria-controls="games_section"]),
+  #left-sidebar nav[aria-label="Reddit resources"],
+  devvit-games-drawer-item,
+  faceplate-partial[src*="/pdp-right-rail/related/"],
+  reddit-pdp-right-rail-post,
+  shreddit-ad-post,
+  shreddit-sidebar-ad,
+  shreddit-comments-page-ad {
+    display: none !important;
+  }
+  EOT;
+  off "Off" <<<EOT
+  EOT;
+}
+==/UserStyle== */
+
+/*
+  Reddit (new "shreddit" design) keeps its colours in design tokens on
+  .theme-rpl / .theme-beta. Every blue-grey neutral is replaced with a
+  pure grey of the same lightness; real colours (upvote orange-red,
+  downvote, tags, success, danger, awards) are left alone.
+  Old Reddit (old.reddit.com) is not themed.
+*/
+
+@-moz-document domain("reddit.com") {
+  .theme-beta,
+  .theme-light.theme-beta,
+  .theme-light.theme-rpl,
+  .theme-rpl {
+    --nd-accent: /*[[accent-day]]*/;
+    --nd-accent-hover: color-mix(in srgb, var(--nd-accent) 80%, #000);
+    --color-global-darkblue: #303030 !important;
+    --color-global-offline: #737373 !important;
+    --color-inverted-neutral-background: #101010 !important;
+    --color-inverted-neutral-background-hover: #1b1b1b !important;
+    --color-inverted-neutral-content: #c5c5c5 !important;
+    --color-inverted-neutral-content-strong: #f0f0f0 !important;
+    --color-inverted-secondary-background: #303030 !important;
+    --color-inverted-secondary-background-hover: #3b3b3b !important;
+    --color-inverted-secondary-background-selected: #464646 !important;
+    --color-inverted-secondary-plain: #e2e2e2 !important;
+    --color-media-onBackground-weak: #eaeaea !important;
+    --color-media-onbackground-weak: #c5c5c5 !important;
+    --color-neutral-background-canvas: #f0f0f0 !important;
+    --color-neutral-background-container-hover: #f0f0f0 !important;
+    --color-neutral-background-container-strong: #f0f0f0 !important;
+    --color-neutral-background-container-strong-hover: #eaeaea !important;
+    --color-neutral-background-selected: #eaeaea !important;
+    --color-neutral-background-weak-hover: #f0f0f0 !important;
+    --color-neutral-border-divider: #d4d4d4 !important;
+    --color-neutral-border-strong: #1b1b1b !important;
+    --color-neutral-content: #3b3b3b !important;
+    --color-neutral-content-strong: #1b1b1b !important;
+    --color-neutral-content-weak: #686868 !important;
+    --color-primary: var(--nd-accent) !important;
+    --color-primary-background-highlighted: #f0f0f0 !important;
+    --color-primary-background-hover: #262626 !important;
+    --color-primary-background-selected: #f0f0f0 !important;
+    --color-primary-border-hover: #1b1b1b !important;
+    --color-primary-hover: var(--nd-accent-hover) !important;
+    --color-primary-plain: var(--nd-accent) !important;
+    --color-primary-plain-hover: var(--nd-accent-hover) !important;
+    --color-primary-plain-selected: #1b1b1b !important;
+    --color-primary-switchBackground: #b7b7b7 !important;
+    --color-primary-switchBackground-hover: #a9a9a9 !important;
+    --color-primary-switchBackground-selected-hover: #262626 !important;
+    --color-primarynext-background-hover: #262626 !important;
+    --color-primarynext-border-hover: #1b1b1b !important;
+    --color-primarynext-plain: var(--nd-accent) !important;
+    --color-primarynext-plain-hover: var(--nd-accent-hover) !important;
+    --color-primarynext-plain-selected: #1b1b1b !important;
+    --color-secondary: #262626 !important;
+    --color-secondary-background: #eaeaea !important;
+    --color-secondary-background-hover: #e2e2e2 !important;
+    --color-secondary-background-selected: #d4d4d4 !important;
+    --color-secondary-plain: #1b1b1b !important;
+    --color-secondary-plain-weak: #686868 !important;
+    --color-secondary-weak: #696969 !important;
+    --color-tags-app-background: #f0f0f0 !important;
+    --color-tags-app-content: #3b3b3b !important;
+    --color-tags-app-content-weaker: #3b3b3b !important;
+    --color-tags-neutral-background: #f0f0f0 !important;
+    --color-tags-neutral-content: #3b3b3b !important;
+    --color-tags-neutral-content-weaker: #3b3b3b !important;
+    --color-tags-verified-background: #f0f0f0 !important;
+    --color-tags-verified-content: #3b3b3b !important;
+    --color-tags-verified-content-weaker: #3b3b3b !important;
+    --color-transparent-background-hover: #8282821a !important;
+  }
+
+  :root:not(.theme-light) .theme-beta,
+  :root:not(.theme-light) .theme-rpl,
+  :root:not(.theme-light).theme-beta,
+  :root:not(.theme-light).theme-rpl {
+    --nd-accent: /*[[accent-night]]*/;
+    --nd-accent-hover: color-mix(in srgb, var(--nd-accent) 80%, #fff);
+    --color-global-offline: #737373 !important;
+    --color-inverted-neutral-content: #3b3b3b !important;
+    --color-inverted-neutral-content-strong: #1b1b1b !important;
+    --color-inverted-secondary-background: #eaeaea !important;
+    --color-inverted-secondary-background-hover: #e2e2e2 !important;
+    --color-inverted-secondary-background-selected: #d4d4d4 !important;
+    --color-inverted-secondary-plain: #1b1b1b !important;
+    --color-media-onBackground-weak: #eaeaea !important;
+    --color-neutral-background: #101010 !important;
+    --color-neutral-background-canvas: #1b1b1b !important;
+    --color-neutral-background-container: #1b1b1b !important;
+    --color-neutral-background-container-hover: #262626 !important;
+    --color-neutral-background-container-strong: #262626 !important;
+    --color-neutral-background-container-strong-hover: #303030 !important;
+    --color-neutral-background-gilded: #1b1b1b !important;
+    --color-neutral-background-gilded-hover: #262626 !important;
+    --color-neutral-background-highlighted: #1b1b1b !important;
+    --color-neutral-background-highlighted-strong: #303030 !important;
+    --color-neutral-background-hover: #1b1b1b !important;
+    --color-neutral-background-pinned: #101010 !important;
+    --color-neutral-background-selected: #303030 !important;
+    --color-neutral-background-strong: #1b1b1b !important;
+    --color-neutral-background-strong-hover: #262626 !important;
+    --color-neutral-background-weak-hover: #101010 !important;
+    --color-neutral-border-divider: #303030 !important;
+    --color-neutral-content: #c5c5c5 !important;
+    --color-neutral-content-strong: #f0f0f0 !important;
+    --color-neutral-content-weak: #9c9c9c !important;
+    --color-primary: var(--nd-accent) !important;
+    --color-primary-background: #f0f0f0 !important;
+    --color-primary-background-highlighted: #1f1f1f !important;
+    --color-primary-background-selected: var(--nd-accent) !important;
+    --color-primary-hover: var(--nd-accent-hover) !important;
+    --color-primary-plain: var(--nd-accent) !important;
+    --color-primary-plain-hover: var(--nd-accent-hover) !important;
+    --color-primary-plain-selected: #e2e2e2 !important;
+    --color-primary-switchBackground: #464646 !important;
+    --color-primary-switchBackground-hover: #515151 !important;
+    --color-primary-switchBackground-selected: #a9a9a9 !important;
+    --color-primary-switchBackground-selected-hover: #9c9c9c !important;
+    --color-primarynext-background: #f0f0f0 !important;
+    --color-primarynext-plain: var(--nd-accent) !important;
+    --color-primarynext-plain-hover: var(--nd-accent-hover) !important;
+    --color-primarynext-plain-selected: #e2e2e2 !important;
+    --color-secondary: #e2e2e2 !important;
+    --color-secondary-background: #303030 !important;
+    --color-secondary-background-hover: #3b3b3b !important;
+    --color-secondary-background-selected: #464646 !important;
+    --color-secondary-plain: #e2e2e2 !important;
+    --color-secondary-plain-weak: #9c9c9c !important;
+    --color-secondary-weak: #828282 !important;
+    --color-tags-app-background: #303030 !important;
+    --color-tags-app-content: #c5c5c5 !important;
+    --color-tags-app-content-weaker: #c5c5c5 !important;
+    --color-tags-neutral-background: #303030 !important;
+    --color-tags-neutral-content: #c5c5c5 !important;
+    --color-tags-neutral-content-weaker: #c5c5c5 !important;
+    --color-tags-verified-background: #303030 !important;
+    --color-tags-verified-content: #c5c5c5 !important;
+    --color-tags-verified-content-weaker: #c5c5c5 !important;
+    --color-transparent-background-hover: #7373731a !important;
+  }
+
+  .theme-dark .theme-beta,
+  .theme-dark .theme-rpl,
+  .theme-dark.theme-beta,
+  .theme-dark.theme-rpl {
+    --nd-accent: /*[[accent-night]]*/;
+    --nd-accent-hover: color-mix(in srgb, var(--nd-accent) 80%, #fff);
+    --color-global-offline: #737373 !important;
+    --color-inverted-neutral-content: #3b3b3b !important;
+    --color-inverted-neutral-content-strong: #1b1b1b !important;
+    --color-inverted-secondary-background: #eaeaea !important;
+    --color-inverted-secondary-background-hover: #e2e2e2 !important;
+    --color-inverted-secondary-background-selected: #d4d4d4 !important;
+    --color-inverted-secondary-plain: #1b1b1b !important;
+    --color-media-onBackground-weak: #eaeaea !important;
+    --color-neutral-background: #101010 !important;
+    --color-neutral-background-canvas: #1b1b1b !important;
+    --color-neutral-background-container: #1b1b1b !important;
+    --color-neutral-background-container-hover: #262626 !important;
+    --color-neutral-background-container-strong: #262626 !important;
+    --color-neutral-background-container-strong-hover: #303030 !important;
+    --color-neutral-background-gilded: #1b1b1b !important;
+    --color-neutral-background-gilded-hover: #262626 !important;
+    --color-neutral-background-highlighted: #1b1b1b !important;
+    --color-neutral-background-highlighted-strong: #303030 !important;
+    --color-neutral-background-hover: #1b1b1b !important;
+    --color-neutral-background-pinned: #101010 !important;
+    --color-neutral-background-selected: #303030 !important;
+    --color-neutral-background-strong: #1b1b1b !important;
+    --color-neutral-background-strong-hover: #262626 !important;
+    --color-neutral-background-weak-hover: #101010 !important;
+    --color-neutral-border-divider: #303030 !important;
+    --color-neutral-content: #c5c5c5 !important;
+    --color-neutral-content-strong: #f0f0f0 !important;
+    --color-neutral-content-weak: #9c9c9c !important;
+    --color-primary: var(--nd-accent) !important;
+    --color-primary-background: #f0f0f0 !important;
+    --color-primary-background-highlighted: #1f1f1f !important;
+    --color-primary-background-selected: var(--nd-accent) !important;
+    --color-primary-hover: var(--nd-accent-hover) !important;
+    --color-primary-plain: var(--nd-accent) !important;
+    --color-primary-plain-hover: var(--nd-accent-hover) !important;
+    --color-primary-plain-selected: #e2e2e2 !important;
+    --color-primary-switchBackground: #464646 !important;
+    --color-primary-switchBackground-hover: #515151 !important;
+    --color-primary-switchBackground-selected: #a9a9a9 !important;
+    --color-primary-switchBackground-selected-hover: #9c9c9c !important;
+    --color-primarynext-background: #f0f0f0 !important;
+    --color-primarynext-plain: var(--nd-accent) !important;
+    --color-primarynext-plain-hover: var(--nd-accent-hover) !important;
+    --color-primarynext-plain-selected: #e2e2e2 !important;
+    --color-secondary: #e2e2e2 !important;
+    --color-secondary-background: #303030 !important;
+    --color-secondary-background-hover: #3b3b3b !important;
+    --color-secondary-background-selected: #464646 !important;
+    --color-secondary-plain: #e2e2e2 !important;
+    --color-secondary-plain-weak: #9c9c9c !important;
+    --color-secondary-weak: #828282 !important;
+    --color-tags-app-background: #303030 !important;
+    --color-tags-app-content: #c5c5c5 !important;
+    --color-tags-app-content-weaker: #c5c5c5 !important;
+    --color-tags-neutral-background: #303030 !important;
+    --color-tags-neutral-content: #c5c5c5 !important;
+    --color-tags-neutral-content-weaker: #c5c5c5 !important;
+    --color-tags-verified-background: #303030 !important;
+    --color-tags-verified-content: #c5c5c5 !important;
+    --color-tags-verified-content-weaker: #c5c5c5 !important;
+    --color-transparent-background-hover: #7373731a !important;
+  }
+
+  /* Menu headings ship in capitals ("RECENT", "COMMUNITIES"): show them in sentence case */
+  #left-sidebar summary:not([aria-controls="games_section"]) span.uppercase.tracking-widest {
+    display: inline-block;
+    text-transform: lowercase !important;
+    letter-spacing: normal !important;
+  }
+  #left-sidebar summary:not([aria-controls="games_section"]) span.uppercase.tracking-widest::first-letter {
+    text-transform: uppercase;
+  }
+
+  /*[[simplify]]*/
+}

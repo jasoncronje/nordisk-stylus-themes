@@ -1,0 +1,511 @@
+/* ==UserStyle==
+@name        X Nordisk
+@namespace   nordisk
+@version     1.3.0
+@description Scandinavian theme for X (Twitter): true neutral black-and-white surfaces, one fjord-blue accent, quieter headings and calmer reading. Optionally hides the right column, extra menu items, and Grok and views clutter.
+@license     BSD-2-Clause
+@preprocessor uso
+@advanced color accent-day "Accent colour (day)" #4a6b82
+@advanced color accent-night "Accent colour (night)" #8fb3cc
+@advanced dropdown sidebar "Right column" {
+  column "Hide it (feed sits beside the menu; search lives on Explore)" <<<EOT
+  [data-testid="sidebarColumn"] {
+    display: none !important;
+  }
+  main[role="main"] > div {
+    width: 600px !important;
+    min-width: 0 !important;
+  }
+  EOT;
+  widgets "Keep search only (hide news, trends, scores, who to follow, footer)" <<<EOT
+  [data-testid="sidebarColumn"] div:has(> [data-testid^="news_sidebar"]),
+  [data-testid="sidebarColumn"] div:has(> [data-testid$="_scores_sidebar"]),
+  [data-testid="sidebarColumn"] div:has(> * > [aria-label="Timeline: Trending now"]),
+  [data-testid="sidebarColumn"] div:has(> * > aside[aria-label="Who to follow"]),
+  [data-testid="sidebarColumn"] div:has(> * > aside[aria-label="Relevant people"]),
+  [data-testid="sidebarColumn"] nav[aria-label="Footer"] {
+    display: none !important;
+  }
+  EOT;
+  show "Show everything" <<<EOT
+  EOT;
+}
+@advanced dropdown simplify "Simplified layout" {
+  on "On: shorter menu (extras appear under More on hover), quiet Post button, fewer compose and post icons" <<<EOT
+  header nav[role="navigation"] > :is(a[href="/i/calls"], a[href="/i/grok"], a[data-testid="premium-hub-tab"], a[href="/i/money"], a[href="/i/history"], a[aria-label="Creator Studio"], a[href="/compose/articles"]) {
+    order: 1;
+    display: none !important;
+  }
+  header nav[role="navigation"]:is(:hover, :focus-within) > :is(a[href="/i/calls"], a[href="/i/grok"], a[data-testid="premium-hub-tab"], a[href="/i/money"], a[href="/i/history"], a[aria-label="Creator Studio"], a[href="/compose/articles"]) {
+    display: flex !important;
+  }
+  header nav[role="navigation"] > :is(a[href="/i/calls"], a[href="/i/grok"], a[data-testid="premium-hub-tab"], a[href="/i/money"], a[href="/i/history"], a[aria-label="Creator Studio"], a[href="/compose/articles"]) :is([dir="ltr"], svg) {
+    color: var(--nd-ink-2) !important;
+    fill: var(--nd-ink-2) !important;
+  }
+  header nav[role="navigation"] > :is(a[href="/i/calls"], a[href="/i/grok"], a[data-testid="premium-hub-tab"], a[href="/i/money"], a[href="/i/history"], a[aria-label="Creator Studio"], a[href="/compose/articles"]) [dir="ltr"] {
+    font-size: 15px !important;
+  }
+  header nav a [dir="ltr"] {
+    font-size: 17px !important;
+  }
+  header [data-testid="SideNav_NewTweet_Button"] {
+    background-color: transparent !important;
+    border: 1px solid var(--nd-outline-quiet) !important;
+    box-shadow: none !important;
+  }
+  header [data-testid="SideNav_NewTweet_Button"] * {
+    color: var(--nd-ink) !important;
+    fill: var(--nd-ink) !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    header [data-testid="SideNav_NewTweet_Button"]:hover {
+      background-color: var(--nd-hover-wash) !important;
+    }
+  }
+  [data-testid="toolBar"] :is([data-testid="grokImgGen"], [data-testid="createPollButton"], [data-testid="scheduleOption"], [data-testid="geoButton"], [data-testid="contentDisclosureButton"]) {
+    display: none !important;
+  }
+  article button[aria-label="Grok actions"],
+  article [role="group"] > div:has(> a[href$="/analytics"]) {
+    display: none !important;
+  }
+  [data-testid="GrokDrawer"],
+  [data-testid="chat-drawer-root"] {
+    display: none !important;
+  }
+  EOT;
+  off "Off" <<<EOT
+  EOT;
+}
+==/UserStyle== */
+
+/*
+  X has no colour variables: every colour lives in an atomic class (.r-xxxx)
+  that X generates from the property and value. Those class names were read
+  from x.com's live stylesheet; if X ships new ones, some spots may show
+  X's own colours until this list is updated.
+
+  Supported displays: Default (day) and Lights out (night). Dim is untouched.
+  The sidebar widget, Grok button and Creator Studio selectors match the English interface.
+*/
+
+@-moz-document domain("x.com"), domain("twitter.com") {
+  :root {
+    /* Day: pure neutrals, no warm or cool cast */
+    --nd-day-canvas: #ffffff;
+    --nd-day-muted: #f5f5f5;
+    --nd-day-hover: #efefef;
+    --nd-day-line: #ebebeb;
+    --nd-day-line-strong: #d1d1d1;
+    --nd-day-ink: rgb(0 0 0 / 90%);
+    --nd-day-ink-solid: #141414;
+    --nd-day-ink-muted: rgb(0 0 0 / 60%);
+    --nd-day-ink-muted-solid: #666666;
+    --nd-day-ink-faint: #a3a3a3;
+
+    /* Night: near-black, white ink on a lighter dark ladder */
+    --nd-night-canvas: #0a0a0a;
+    --nd-night-muted: #141414;
+    --nd-night-raised: #1c1c1c;
+    --nd-night-hover: #1f1f1f;
+    --nd-night-line: #262626;
+    --nd-night-line-mid: #2e2e2e;
+    --nd-night-line-strong: #3d3d3d;
+    --nd-night-ink: rgb(255 255 255 / 92%);
+    --nd-night-ink-solid: #ececec;
+    --nd-night-ink-muted: rgb(255 255 255 / 56%);
+    --nd-night-ink-muted-solid: #8f8f8f;
+    --nd-night-ink-faint: rgb(255 255 255 / 50%);
+
+    --nd-accent: /*[[accent-day]]*/;
+    --nd-accent-emph: /*[[accent-day]]*/;
+    --nd-verified: #1d9bf0;
+    --nd-like: #b04a52;
+    --nd-repost: #4f6d55;
+    --nd-danger: #a8463f;
+    --nd-danger-emph: #a8463f;
+    --nd-heather: #6f5f84;
+    --nd-shadow: 0 0 0 1px rgb(0 0 0 / 8%), 0 8px 24px rgb(0 0 0 / 8%);
+    --nd-scrollbar: #c4c4c4 transparent;
+    --nd-outline: #a3a3a3;
+    --nd-placeholder: rgb(0 0 0 / 50%);
+    --nd-ink: rgb(0 0 0 / 90%);
+    --nd-ink-2: rgb(0 0 0 / 60%);
+    --nd-outline-quiet: #d1d1d1;
+    --nd-hover-wash: rgb(0 0 0 / 5%);
+  }
+
+  /* Lights out: X paints body black inline */
+  :root:has(> body[style*="background-color: rgb(0, 0, 0)"]) {
+    --nd-accent: /*[[accent-night]]*/;
+    --nd-like: #e08a8f;
+    --nd-repost: #8fb597;
+    --nd-danger: #e08a80;
+    --nd-heather: #b0a2c6;
+    --nd-shadow: 0 0 0 1px rgb(255 255 255 / 12%);
+    --nd-scrollbar: #3d3d3d transparent;
+    --nd-outline: #5c5c5c;
+    --nd-placeholder: rgb(255 255 255 / 50%);
+    --nd-ink: rgb(255 255 255 / 92%);
+    --nd-ink-2: rgb(255 255 255 / 56%);
+    --nd-outline-quiet: #3d3d3d;
+    --nd-hover-wash: rgb(255 255 255 / 9%);
+    color-scheme: dark;
+  }
+
+  body[style*="background-color: rgb(255, 255, 255)"] {
+    background-color: var(--nd-day-canvas) !important;
+  }
+  body[style*="background-color: rgb(0, 0, 0)"] {
+    background-color: var(--nd-night-canvas) !important;
+  }
+  ::selection {
+    background-color: color-mix(in srgb, var(--nd-accent) 30%, transparent);
+  }
+
+  .r-14lw9ot.r-14lw9ot {
+    background-color: var(--nd-day-canvas) !important;
+  }
+  .r-x572qd.r-x572qd {
+    background-color: var(--nd-day-muted) !important;
+  }
+  .r-1sw30gj.r-1sw30gj,
+  .r-bqz1g2.r-bqz1g2 {
+    background-color: var(--nd-day-hover) !important;
+  }
+  .r-jxzhtn.r-jxzhtn,
+  .r-1dgieki.r-1dgieki,
+  .r-j5o65s.r-j5o65s,
+  .r-1wl2o3p.r-1wl2o3p,
+  .r-1d6w8o1.r-1d6w8o1 {
+    border-color: var(--nd-day-line) !important;
+  }
+  .r-1ets6dv.r-1ets6dv,
+  .r-1xsrhxi.r-1xsrhxi {
+    border-color: var(--nd-day-line-strong) !important;
+  }
+  .r-1bimlpy.r-1bimlpy,
+  .r-2gln4w.r-2gln4w {
+    background-color: var(--nd-day-line-strong) !important;
+  }
+  .r-18jsvk2.r-18jsvk2 {
+    color: var(--nd-day-ink) !important;
+  }
+  .r-1m3jxhj.r-1m3jxhj {
+    background-color: var(--nd-day-ink-solid) !important;
+  }
+  .r-17o80pc.r-17o80pc,
+  .r-x27tj4.r-x27tj4 {
+    border-color: var(--nd-day-ink-solid) !important;
+  }
+  .r-14j79pv.r-14j79pv {
+    color: var(--nd-day-ink-muted) !important;
+  }
+  .r-1cf81hf.r-1cf81hf {
+    background-color: var(--nd-day-ink-muted-solid) !important;
+  }
+  .r-1u6koum.r-1u6koum {
+    fill: var(--nd-day-ink-muted) !important;
+  }
+  .r-fy9ky5.r-fy9ky5 {
+    background-color: var(--nd-day-ink-faint) !important;
+  }
+  .r-6026j.r-6026j,
+  .r-1yc6c17.r-1yc6c17 {
+    background-color: rgb(255 255 255 / 88%) !important;
+  }
+  .r-1ubfkfp.r-1ubfkfp {
+    background-color: rgb(20 20 20 / 75%) !important;
+  }
+  .r-kemksi.r-kemksi {
+    background-color: var(--nd-night-canvas) !important;
+  }
+  .r-1xc7w19.r-1xc7w19,
+  .r-doqw36.r-doqw36 {
+    border-color: var(--nd-night-canvas) !important;
+  }
+  .r-cqee49.r-cqee49 {
+    color: var(--nd-night-canvas) !important;
+  }
+  .r-g2wdr4.r-g2wdr4 {
+    background-color: var(--nd-night-muted) !important;
+  }
+  .r-14wv3jr.r-14wv3jr {
+    border-color: var(--nd-night-muted) !important;
+  }
+  .r-z32n2g.r-z32n2g,
+  .r-1xsd2s.r-1xsd2s {
+    background-color: var(--nd-night-raised) !important;
+  }
+  .r-16cnnyw.r-16cnnyw {
+    border-color: var(--nd-night-raised) !important;
+  }
+  .r-1fkb3t2.r-1fkb3t2 {
+    background-color: var(--nd-night-hover) !important;
+  }
+  .r-316qow.r-316qow {
+    border-color: var(--nd-night-hover) !important;
+  }
+  .r-gu4em3.r-gu4em3 {
+    background-color: var(--nd-night-line) !important;
+  }
+  .r-1kqtdi0.r-1kqtdi0,
+  .r-motplv.r-motplv,
+  .r-1hm43qg.r-1hm43qg,
+  .r-2sztyj.r-2sztyj,
+  .r-1igl3o0.r-1igl3o0,
+  .r-1l9avrr.r-1l9avrr {
+    border-color: var(--nd-night-line) !important;
+  }
+  .r-1bnu78o.r-1bnu78o {
+    background-color: var(--nd-night-line-mid) !important;
+  }
+  .r-1roi411.r-1roi411,
+  .r-12s0y0c.r-12s0y0c {
+    border-color: var(--nd-night-line-mid) !important;
+  }
+  .r-1otekoa.r-1otekoa {
+    color: var(--nd-night-line-mid) !important;
+  }
+  .r-1shrkeu.r-1shrkeu,
+  .r-r7pcdh.r-r7pcdh {
+    background-color: var(--nd-night-line-strong) !important;
+  }
+  .r-7jjzhb.r-7jjzhb,
+  .r-j7xza8.r-j7xza8 {
+    border-color: var(--nd-night-line-strong) !important;
+  }
+  .r-165ghr7.r-165ghr7 {
+    color: var(--nd-night-line-strong) !important;
+  }
+  .r-1nao33i.r-1nao33i {
+    color: var(--nd-night-ink) !important;
+  }
+  .r-1o2jch0.r-1o2jch0 {
+    fill: var(--nd-night-ink) !important;
+  }
+  .r-1otebnk.r-1otebnk {
+    background-color: var(--nd-night-ink-solid) !important;
+  }
+  .r-1gfp8yy.r-1gfp8yy {
+    border-color: var(--nd-night-ink-solid) !important;
+  }
+  .r-1bwzh9t.r-1bwzh9t {
+    color: var(--nd-night-ink-muted) !important;
+  }
+  .r-s7we3t.r-s7we3t {
+    fill: var(--nd-night-ink-muted) !important;
+  }
+  .r-3gvs5h.r-3gvs5h {
+    background-color: var(--nd-night-ink-muted-solid) !important;
+  }
+  .r-xzxzvz.r-xzxzvz {
+    border-color: var(--nd-night-ink-muted-solid) !important;
+  }
+  .r-1q89gc9.r-1q89gc9 {
+    color: var(--nd-night-ink-faint) !important;
+  }
+  .r-1gbp2ny.r-1gbp2ny {
+    fill: var(--nd-night-ink-faint) !important;
+  }
+  .r-5zmot.r-5zmot,
+  .r-14tof1o.r-14tof1o {
+    background-color: rgb(10 10 10 / 80%) !important;
+  }
+  .r-1hdo0pc.r-1hdo0pc,
+  .r-pjtv4k.r-pjtv4k,
+  .r-1cuuowz.r-1cuuowz,
+  .r-q773ft.r-q773ft {
+    background-color: rgb(255 255 255 / 7%) !important;
+  }
+  .r-1a7u7ko.r-1a7u7ko,
+  .r-11gmi9o.r-11gmi9o,
+  .r-c8f5pn.r-c8f5pn {
+    background-color: rgb(255 255 255 / 12%) !important;
+  }
+  .r-19130f6.r-19130f6,
+  .r-l8tqsx.r-l8tqsx {
+    background-color: rgb(28 28 28 / 80%) !important;
+  }
+  .r-l5o3uw.r-l5o3uw {
+    background-color: var(--nd-accent-emph) !important;
+  }
+  .r-1vtznih.r-1vtznih {
+    background-color: color-mix(in srgb, var(--nd-accent-emph) 88%, #000) !important;
+  }
+  .r-yuvema.r-yuvema {
+    background-color: color-mix(in srgb, var(--nd-accent-emph) 78%, #000) !important;
+  }
+  .r-vhj8yc.r-vhj8yc,
+  .r-v35349.r-v35349 {
+    border-color: var(--nd-accent) !important;
+  }
+  .r-1cvl2hr.r-1cvl2hr,
+  .r-9invzl.r-9invzl {
+    color: var(--nd-accent) !important;
+  }
+  .r-1peqgm7.r-1peqgm7,
+  .r-1w2mbsr.r-1w2mbsr,
+  .r-1eltapf.r-1eltapf {
+    background-color: color-mix(in srgb, var(--nd-accent) 12%, transparent) !important;
+  }
+  .r-r18ze4.r-r18ze4,
+  .r-1pgy1u4.r-1pgy1u4 {
+    background-color: color-mix(in srgb, var(--nd-accent) 20%, transparent) !important;
+  }
+  .r-eok2q2.r-eok2q2 {
+    background-color: color-mix(in srgb, var(--nd-accent) 55%, transparent) !important;
+  }
+  .r-10nqadn.r-10nqadn,
+  .r-1dhjtlp.r-1dhjtlp {
+    background-color: var(--nd-accent) !important;
+  }
+  .r-vkub15.r-vkub15 {
+    color: var(--nd-like) !important;
+  }
+  .r-4nw3r4.r-4nw3r4 {
+    background-color: var(--nd-like) !important;
+  }
+  .r-b5kvu3.r-b5kvu3 {
+    border-color: var(--nd-like) !important;
+  }
+  .r-1krxqcr.r-1krxqcr {
+    background-color: color-mix(in srgb, var(--nd-like) 12%, transparent) !important;
+  }
+  .r-uuique.r-uuique {
+    background-color: color-mix(in srgb, var(--nd-like) 20%, transparent) !important;
+  }
+  .r-o6sn0f.r-o6sn0f,
+  .r-iroe3t.r-iroe3t {
+    color: var(--nd-repost) !important;
+  }
+  .r-s224ru.r-s224ru {
+    background-color: var(--nd-repost) !important;
+  }
+  .r-15azkrj.r-15azkrj {
+    background-color: color-mix(in srgb, var(--nd-repost) 12%, transparent) !important;
+  }
+  .r-1x669os.r-1x669os {
+    background-color: color-mix(in srgb, var(--nd-repost) 20%, transparent) !important;
+  }
+  .r-9l7dzd.r-9l7dzd {
+    color: var(--nd-danger) !important;
+  }
+  .r-1f4tc2a.r-1f4tc2a {
+    background-color: var(--nd-danger-emph) !important;
+  }
+  .r-1m6w7xr.r-1m6w7xr {
+    border-color: var(--nd-danger) !important;
+  }
+  .r-kpws4y.r-kpws4y {
+    color: var(--nd-heather) !important;
+  }
+  .r-168457u.r-168457u {
+    background-color: var(--nd-heather) !important;
+  }
+  .r-1blqq69.r-1blqq69 {
+    border-color: var(--nd-heather) !important;
+  }
+  .r-vxvacx.r-vxvacx {
+    fill: var(--nd-heather) !important;
+  }
+
+  /* Scrollbar: X sets a blue-grey one inline */
+  body[style] {
+    scrollbar-color: var(--nd-scrollbar) !important;
+  }
+
+  /* Menus and popovers: a hairline and a faint lift instead of a blue-grey glow */
+  .r-1upvrn0.r-1upvrn0,
+  [role="menu"] {
+    box-shadow: var(--nd-shadow) !important;
+  }
+  /* Compose placeholder (Draft.js paints it from its own stylesheet) */
+  .public-DraftEditorPlaceholder-root {
+    color: var(--nd-placeholder) !important;
+  }
+  /* Tooltip and badge fill that X tints blue-grey */
+  .r-19h8fux.r-19h8fux {
+    background-color: #3d3d3d !important;
+  }
+
+  /* Typography: keep X's typeface; calm the 800 headings and 700 names.
+     Fonts without a 600 (Chirp) fall back to 700, so nothing gets lighter than intended. */
+  .r-1vr29t4.r-1vr29t4 {
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+  }
+  .r-b88u0q.r-b88u0q {
+    font-weight: 600 !important;
+  }
+  /* A little more air in post text for longer reads */
+  [data-testid="tweetText"] {
+    line-height: 1.4 !important;
+  }
+
+  /* Verified badges keep X's blue: a small identity mark, not chrome */
+  [data-testid="icon-verified"] {
+    color: var(--nd-verified) !important;
+    fill: var(--nd-verified) !important;
+  }
+
+  /* X now writes many colours as inline styles rather than classes.
+     Match the property at the start of the attribute or after "; " so
+     "color" never catches "background-color". */
+  [style^="color: rgb(231, 233, 234)"],
+  [style*="; color: rgb(231, 233, 234)"] {
+    color: var(--nd-night-ink) !important;
+  }
+  [style^="color: rgb(239, 243, 244)"],
+  [style*="; color: rgb(239, 243, 244)"] {
+    color: var(--nd-night-ink-solid) !important;
+  }
+  [style^="color: rgb(113, 118, 123)"],
+  [style*="; color: rgb(113, 118, 123)"] {
+    color: var(--nd-night-ink-muted) !important;
+  }
+  [style^="color: rgb(15, 20, 25)"],
+  [style*="; color: rgb(15, 20, 25)"] {
+    color: var(--nd-day-ink) !important;
+  }
+  [style^="color: rgb(83, 100, 113)"],
+  [style*="; color: rgb(83, 100, 113)"] {
+    color: var(--nd-day-ink-muted) !important;
+  }
+  [style^="color: rgb(29, 155, 240)"],
+  [style*="; color: rgb(29, 155, 240)"] {
+    color: var(--nd-accent) !important;
+  }
+  [style^="color: rgb(249, 24, 128)"],
+  [style*="; color: rgb(249, 24, 128)"] {
+    color: var(--nd-like) !important;
+  }
+  [style^="color: rgb(0, 186, 124)"],
+  [style*="; color: rgb(0, 186, 124)"] {
+    color: var(--nd-repost) !important;
+  }
+  [style^="background-color: rgb(0, 0, 0)"],
+  [style*="; background-color: rgb(0, 0, 0)"] {
+    background-color: var(--nd-night-canvas) !important;
+  }
+  [style^="background-color: rgb(239, 243, 244)"],
+  [style*="; background-color: rgb(239, 243, 244)"] {
+    background-color: var(--nd-night-ink-solid) !important;
+  }
+  [style^="background-color: rgba(15, 20, 25, 0.75)"],
+  [style*="; background-color: rgba(15, 20, 25, 0.75)"] {
+    background-color: rgb(0 0 0 / 75%) !important;
+  }
+  [style^="background-color: rgb(29, 155, 240)"],
+  [style*="; background-color: rgb(29, 155, 240)"] {
+    background-color: var(--nd-accent) !important;
+  }
+  [style^="border-color: rgb(83, 100, 113)"],
+  [style*="; border-color: rgb(83, 100, 113)"] {
+    border-color: var(--nd-outline) !important;
+  }
+
+  /*[[sidebar]]*/
+  /*[[simplify]]*/
+}
