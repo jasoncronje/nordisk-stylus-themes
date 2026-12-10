@@ -2,6 +2,8 @@
 
 Scandinavian-inspired [Stylus](https://github.com/openstyles/stylus) themes for the sites I use every day: linen and birch by day, polar night and frost after dark, one fjord-blue accent.
 
+Inspired by [Scandinavian Design](https://scandinavian-design.vercel.app/).
+
 | Site | Theme | Notes |
 | --- | --- | --- |
 | GitHub | `github/github-nordisk.user.css` | Follows GitHub's light/dark/auto setting. Disable GitHub Dark if you have it. |
