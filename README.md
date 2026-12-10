@@ -63,6 +63,8 @@ The page content in these screenshots is dummy data. Click a site to expand it.
 
 ## Install
 
+First install the Stylus extension: [Chrome](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne) (also Edge, Brave and other Chromium browsers) or [Firefox](https://addons.mozilla.org/firefox/addon/styl-us/).
+
 - **One style:** open the `.user.css` file's *Raw* view with Stylus installed and click *Install style*.
 - **Backup import:** Stylus → *Manage* → *Import* and pick the matching `.stylus.json`.
 
