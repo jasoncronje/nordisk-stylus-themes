@@ -23,6 +23,12 @@ The page content in these screenshots is dummy data.
 
 ![X Nordisk, Default mode](screenshots/x-light.jpg)
 
+### Reddit
+
+| Day | Night |
+| --- | --- |
+| ![Reddit Nordisk, day](screenshots/reddit-light.jpg) | ![Reddit Nordisk, night](screenshots/reddit-dark.jpg) |
+
 ### YouTube
 
 | Day | Night |
