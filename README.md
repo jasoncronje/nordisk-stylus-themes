@@ -2,6 +2,8 @@
 
 Scandinavian-inspired [Stylus](https://github.com/openstyles/stylus) themes for the sites I use every day: linen and birch by day, polar night and frost after dark, one fjord-blue accent.
 
+I'm a little obsessed with Scandinavian-inspired web design: simple, calm interfaces with nothing on screen that doesn't need to be there. So I started restyling the sites I open every day to feel the same way. More sites are on the way.
+
 Inspired by [Scandinavian Design](https://scandinavian-design.vercel.app/).
 
 | Site | Theme | Notes |
