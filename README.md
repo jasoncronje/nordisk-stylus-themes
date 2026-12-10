@@ -11,29 +11,55 @@ Scandinavian-inspired [Stylus](https://github.com/openstyles/stylus) themes for 
 
 ## Screenshots
 
-The page content in these screenshots is dummy data.
+The page content in these screenshots is dummy data. Click a site to expand it.
 
-### GitHub
+<details>
+<summary><strong>GitHub</strong></summary>
 
-| Day | Night |
-| --- | --- |
-| ![GitHub Nordisk, day](screenshots/github-light.jpg) | ![GitHub Nordisk, night](screenshots/github-dark.jpg) |
+**Day**
 
-### X (Twitter)
+![GitHub Nordisk, day](screenshots/github-light.jpg)
 
-![X Nordisk, Default mode](screenshots/x-light.jpg)
+**Night**
 
-### Reddit
+![GitHub Nordisk, night](screenshots/github-dark.jpg)
 
-| Day | Night |
-| --- | --- |
-| ![Reddit Nordisk, day](screenshots/reddit-light.jpg) | ![Reddit Nordisk, night](screenshots/reddit-dark.jpg) |
+</details>
 
-### YouTube
+<details>
+<summary><strong>X (Twitter)</strong></summary>
 
-| Day | Night |
-| --- | --- |
-| ![YouTube Nordisk, day](screenshots/youtube-light.jpg) | ![YouTube Nordisk, night](screenshots/youtube-dark.jpg) |
+**Day**
+
+![X Nordisk, day](screenshots/x-light.jpg)
+
+</details>
+
+<details>
+<summary><strong>Reddit</strong></summary>
+
+**Day**
+
+![Reddit Nordisk, day](screenshots/reddit-light.jpg)
+
+**Night**
+
+![Reddit Nordisk, night](screenshots/reddit-dark.jpg)
+
+</details>
+
+<details>
+<summary><strong>YouTube</strong></summary>
+
+**Day**
+
+![YouTube Nordisk, day](screenshots/youtube-light.jpg)
+
+**Night**
+
+![YouTube Nordisk, night](screenshots/youtube-dark.jpg)
+
+</details>
 
 ## Install
 
