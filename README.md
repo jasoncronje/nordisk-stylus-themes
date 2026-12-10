@@ -9,6 +9,26 @@ Scandinavian-inspired [Stylus](https://github.com/openstyles/stylus) themes for 
 | Reddit | `reddit/reddit-nordisk.user.css` | Can hide games, resources, related and promoted posts. |
 | YouTube | `youtube/youtube-nordisk.user.css` | Can hide Shorts, Explore and other menu clutter. |
 
+## Screenshots
+
+The page content in these screenshots is dummy data.
+
+### GitHub
+
+| Day | Night |
+| --- | --- |
+| ![GitHub Nordisk, day](screenshots/github-light.jpg) | ![GitHub Nordisk, night](screenshots/github-dark.jpg) |
+
+### X (Twitter)
+
+![X Nordisk, Default mode](screenshots/x-light.jpg)
+
+### YouTube
+
+| Day | Night |
+| --- | --- |
+| ![YouTube Nordisk, day](screenshots/youtube-light.jpg) | ![YouTube Nordisk, night](screenshots/youtube-dark.jpg) |
+
 ## Install
 
 - **One style:** open the `.user.css` file's *Raw* view with Stylus installed and click *Install style*.
